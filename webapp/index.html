@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Реферальный бот</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="balance-card">
+        <div class="balance-label">Ваш баланс</div>
+        <div class="balance-amount" id="balance">0 FM</div>
+        <div class="balance-rub">≈ <span id="balanceRub">0</span> ₽</div>
+      </div>
+    </header>
+
+    <!-- Навигация -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="main">
+        <span class="nav-icon">🏠</span>
+        <span>Главная</span>
+      </button>
+      <button class="nav-tab" data-tab="referrals">
+        <span class="nav-icon">👥</span>
+        <span>Рефералы</span>
+      </button>
+      <button class="nav-tab" data-tab="tasks">
+        <span class="nav-icon">📋</span>
+        <span>Задания</span>
+      </button>
+      <button class="nav-tab" data-tab="withdraw">
+        <span class="nav-icon">💸</span>
+        <span>Вывод</span>
+      </button>
+    </nav>
+
+    <!-- Контент -->
+    <main class="content">
+      <!-- Главная -->
+      <div class="tab-content active" id="main">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value" id="referralsCount">0</div>
+            <div class="stat-label">Рефералов</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-value" id="earned">0 FM</div>
+            <div class="stat-label">Заработано</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>💎 Как заработать?</h3>
+          <ul class="info-list">
+            <li>Приглашай друзей - <strong>500 FM</strong> за каждого</li>
+            <li>Пригласи 5 друзей - получи бонус <strong>2500 FM</strong></li>
+            <li>Выполняй задания и получай награды</li>
+            <li>Выводи заработанное на карту</li>
+          </ul>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>Прогресс до бонуса</span>
+            <span id="progressText">0/5</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <div class="progress-reward">🎁 Награда: 2500 FM</div>
+        </div>
+      </div>
+
+      <!-- Рефералы -->
+      <div class="tab-content" id="referrals">
+        <div class="referral-card">
+          <h3>Ваша реферальная ссылка</h3>
+          <div class="referral-link-box">
+            <input type="text" id="referralLink" readonly>
+            <button class="btn-copy" id="copyBtn">📋</button>
+          </div>
+          <div class="referral-code">
+            Код: <strong id="referralCode">XXXXXX</strong>
+          </div>
+          <button class="btn-primary" id="shareBtn">📤 Поделиться</button>
+        </div>
+
+        <div class="rewards-info">
+          <h4>💰 Ваши награды</h4>
+          <div class="reward-item">
+            <span>За каждого друга</span>
+            <strong>500 FM</strong>
+          </div>
+          <div class="reward-item">
+            <span>За 5 друзей (бонус)</span>
+            <strong>2500 FM</strong>
+          </div>
+        </div>
+
+        <div class="referrals-list">
+          <h4>👥 Ваши рефералы (<span id="refCount">0</span>)</h4>
+          <div id="referralsList"></div>
+        </div>
+      </div>
+
+      <!-- Задания -->
+      <div class="tab-content" id="tasks">
+        <h3>📋 Доступные задания</h3>
+        <div id="tasksList"></div>
+      </div>
+
+      <!-- Вывод -->
+      <div class="tab-content" id="withdraw">
+        <div class="withdraw-card">
+          <h3>💸 Вывод средств</h3>
+          <div class="withdraw-balance">
+            Доступно: <strong id="withdrawBalance">0 FM</strong>
+          </div>
+          
+          <div class="form-group">
+            <label>Сумма вывода (мин. 100 FM)</label>
+            <input type="number" id="withdrawAmount" placeholder="Введите сумму" min="100">
+          </div>
+
+          <div class="withdraw-info">
+            <p>💡 1 FM = 1 рубль</p>
+            <p>⏱ Вывод в течение 24 часов</p>
+          </div>
+
+          <button class="btn-primary" id="withdrawBtn">Вывести средства</button>
+        </div>
+
+        <div class="history-section">
+          <h4>История выводов</h4>
+          <div id="withdrawHistory"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

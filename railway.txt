@@ -1,0 +1,10 @@
+Настройки для Railway:
+
+Build Command: npm install
+Start Command: npm start
+
+Environment Variables:
+BOT_TOKEN=8675666204:AAGkJayWavyPSlmYF0F4bCU_FufTI5491gs
+CHANNEL_ID=-1003911154683
+ADMIN_ID=8664727724
+WEBAPP_URL=https://your-domain.com
